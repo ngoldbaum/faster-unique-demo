@@ -13,7 +13,7 @@ h5py = "*"
 
 # NumPy main, built from source
 [feature.main.pypi-dependencies]
-numpy = { git = "https://github.com/numpy/numpy", rev = "e092b9144edcdf1c52f46b4b2a0ad0869109c500" }
+numpy = { git = "https://github.com/numpy/numpy", rev = "483470dbe09da4e36e58b2e93f179193d7eec6f3" }
 
 # the same commit with the np.unique changes, built from the submodule
 [feature.tables.pypi-dependencies]
@@ -24,12 +24,15 @@ numpy = "*"
 jupyterlab = "*"
 matplotlib = "*"
 pillow = "*"
+pandas = "*"
+pyarrow = "*"
 
 [feature.notebook.tasks]
 builds = { cmd = "pixi install --all", description = "Build both NumPy variants (about ten minutes)" }
 data = { cmd = "python fetch_data.py", description = "Download and unpack the label data" }
 lab = { cmd = "jupyter lab demo.ipynb", depends-on = ["builds", "data"] }
 plot = { cmd = "python summary_plot.py", depends-on = ["builds", "data"] }
+workloads = { cmd = "python workloads.py fetch && python workloads.py prepare", depends-on = ["data"], description = "Download and prepare the arrays of workloads.py (about 420 MB)" }
 
 [environments]
 default = ["notebook"]

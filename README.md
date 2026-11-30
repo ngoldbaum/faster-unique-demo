@@ -8,12 +8,39 @@ with NumPy `main` on four real label datasets.
 
 ![np.unique on main and with the change, on four datasets](summary.png)
 
-On an Apple M1 the `np.unique` call is 2.1x to 28x faster, and 1.4x to 16x
+On an Apple M1 the `np.unique` call is 2.2x to 24x faster, and 1.4x to 15x
 faster when reading the file is counted too.
 [`demo-executed-apple-m1.ipynb`](demo-executed-apple-m1.ipynb) is the notebook
 with its outputs from that run, made with `DEMO_STATIC=1` so that it shows
 still frames where the live notebook has a movie player. Its last section makes
 the figure.
+
+## How it works
+
+[`unique_reference.py`](unique_reference.py) is the whole algorithm in Python:
+the same steps as `unique.cpp` under the same names, making the same decisions
+from the same tuning values. It is slower, but its time grows in the same way
+with the size of the array and the number of distinct values. The section
+"The whole algorithm" of the notebook walks through it, and
+`unique_reference.explain(a)` lists the steps a call takes.
+
+    pixi run -e tables python check_reference.py
+
+compares it with the `np.unique` of the submodule, for equal results and for
+giving up on hashing at the same arrays.
+
+## Real workloads
+
+[`workloads.py`](workloads.py) times 46 `np.unique` calls on arrays taken from
+eight public sources: the four label volumes of the notebook, the label
+columns of Covertype and KDD Cup 1999, New York taxi trips, the ClickBench web
+log, two tables of the Public BI Benchmark, two SNAP graphs and a Wikipedia
+text. Each is the call that an analysis of that data makes. It reports the
+geometric mean of the speedups over `main`, over the calls and over the
+sources. On an Apple M1 that is 6.5x and 7.2x, and no call is slower.
+
+    pixi run workloads             # downloads and prepares the arrays, about 420 MB
+    pixi run python workloads.py run
 
 ## Running it
 
