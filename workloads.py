@@ -295,7 +295,7 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["fetch", "prepare", "run"])
     parser.add_argument("--build", action="append", metavar="NAME=PYTHON",
                         help="a build to time, the first being the baseline "
-                             "(default: the main and tables environments)")
+                             "(default: the main and pr environments)")
     parser.add_argument("--save", help="write the timings to this JSON file")
     args = parser.parse_args()
     if args.command == "fetch":
@@ -304,5 +304,5 @@ if __name__ == "__main__":
         prepare()
     else:
         builds = dict(b.split("=", 1) for b in args.build) if args.build else {
-            name: str(HERE / f".pixi/envs/{name}/bin/python") for name in ("main", "tables")}
+            name: str(HERE / f".pixi/envs/{env}/bin/python") for name, env in (("main", "main"), ("this PR", "pr"))}
         run(builds, args.save)

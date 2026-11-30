@@ -16,7 +16,7 @@ h5py = "*"
 numpy = { git = "https://github.com/numpy/numpy", rev = "483470dbe09da4e36e58b2e93f179193d7eec6f3" }
 
 # the same commit with the np.unique changes, built from the submodule
-[feature.tables.pypi-dependencies]
+[feature.pr.pypi-dependencies]
 numpy = { path = "numpy" }
 
 [feature.notebook.pypi-dependencies]
@@ -26,6 +26,8 @@ matplotlib = "*"
 pillow = "*"
 pandas = "*"
 pyarrow = "*"
+cython = "*"
+setuptools = "*"
 
 [feature.notebook.tasks]
 builds = { cmd = "pixi install --all", description = "Build both NumPy variants (about ten minutes)" }
@@ -37,4 +39,4 @@ workloads = { cmd = "python workloads.py fetch && python workloads.py prepare", 
 [environments]
 default = ["notebook"]
 main = ["main"]
-tables = ["tables"]
+pr = ["pr"]

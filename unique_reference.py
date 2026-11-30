@@ -14,6 +14,10 @@ C++ has one loop over the elements, so this is several times slower.
 What is left out: the choice between two ways of counting into a table
 (`np.bincount` stands for both), the small and large index of the hash
 set, `StringDType`, and subclasses and masked arrays.
+
+demo.ipynb explains the same steps with a much shorter sketch for 64 bit
+integers. This file is the complete version, which check_reference.py
+compares with the C++ call by call.
 """
 from dataclasses import dataclass
 from math import inf, log
@@ -229,77 +233,6 @@ def unique_all_sorted(a, want, starts_with_nan=False):
 
 
 # ---------------------------------------------------------- 4. hashing ----
-
-class DenseSet:
-    """The layout of `ankerl::unordered_dense::set`, to look at. (`unique`
-    below uses a `dict`, which is fast; this is a loop in Python.)
-
-    The keys lie side by side in `values`, in the order they were inserted.
-    The index is made of groups of sixteen slots. A slot has one byte of the
-    hash of its key, the fingerprint, and the position of the key in `values`.
-    A lookup goes to the group that the hash names and compares its sixteen
-    fingerprints with one SIMD instruction. Only for a slot whose fingerprint
-    matches is a key read and compared, so a lookup usually touches two
-    places in memory: one group and one key.
-
-    Left out: erasing, and the counters by which the C++ ends a search for a
-    key that is absent. Here that search ends at a group with a free slot.
-    """
-    SLOTS = 16
-    MAX_LOAD = 0.8
-
-    def __init__(self, groups=2):
-        self.values = []
-        self._allocate(groups)
-
-    def _allocate(self, groups):
-        self.fingerprints = np.zeros((groups, self.SLOTS), dtype=np.uint8)      # 0: a free slot
-        self.positions = np.zeros((groups, self.SLOTS), dtype=np.uint32)
-
-    @staticmethod
-    def hash(key):
-        """A mixer, so that keys in a row do not land in a row."""
-        h = (key ^ (key >> 33)) * 0xff51afd7ed558ccd % 2**64
-        h = (h ^ (h >> 33)) * 0xc4ceb9fe1a85ec53 % 2**64
-        return h ^ (h >> 33)
-
-    def _groups(self, h):
-        """The groups to look in: the home group, then steps of 1, 2, 3, ..."""
-        count = len(self.fingerprints)
-        group = h >> (64 - count.bit_length() + 1)      # the high bits name the home group
-        for step in range(1, count + 1):
-            yield group
-            group = (group + step) % count
-
-    def _place(self, h, position):
-        fingerprint = (h & 0xff) or 8                   # the low byte, never 0
-        for group in self._groups(h):
-            free = np.flatnonzero(self.fingerprints[group] == 0)
-            if free.size:
-                self.fingerprints[group, free[0]] = fingerprint
-                self.positions[group, free[0]] = position
-                return
-
-    def add(self, key):
-        """The position of `key` among the values, inserting it if it is new."""
-        h = self.hash(key)
-        fingerprint = (h & 0xff) or 8
-        for group in self._groups(h):
-            for slot in np.flatnonzero(self.fingerprints[group] == fingerprint):
-                if self.values[self.positions[group, slot]] == key:
-                    return int(self.positions[group, slot])
-            if (self.fingerprints[group] == 0).any():
-                break                                   # the key would have been put here
-        self.values.append(key)
-        if len(self.values) > self.MAX_LOAD * self.fingerprints.size:
-            # grow: the keys stay where they are, only the index is built again
-            self._allocate(2 * len(self.fingerprints))
-            for position, value in enumerate(self.values):
-                self._place(self.hash(value), position)
-        else:
-            self._place(h, len(self.values) - 1)
-        return len(self.values) - 1
-
 
 class Keys:
     """How the elements of an array become the keys of the hash set.

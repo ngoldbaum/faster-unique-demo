@@ -18,7 +18,7 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).parent
 DATA = HERE / "data"
-BUILDS = {"main": HERE / ".pixi/envs/main/bin/python", "this PR": HERE / ".pixi/envs/tables/bin/python"}
+BUILDS = {"main": HERE / ".pixi/envs/main/bin/python", "this PR": HERE / ".pixi/envs/pr/bin/python"}
 COLORS = {"main": "#9aa0a6", "this PR": "#1a73e8"}
 TIMINGS = HERE / "summary-timings.json"
 

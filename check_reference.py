@@ -1,6 +1,6 @@
 """Check unique_reference.py against the np.unique of the `numpy` submodule.
 
-    pixi run -e tables python check_reference.py
+    pixi run -e pr python check_reference.py
 
 Every array is run with every combination of the optional results and of
 equal_nan. The results must be equal, and the reference must leave an array to

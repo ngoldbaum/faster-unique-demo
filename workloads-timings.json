@@ -1,0 +1,611 @@
+{
+ "rows": [
+  {
+   "source": "label volumes (the notebook)",
+   "array": "embryo_frame",
+   "call": "return_counts=True",
+   "purpose": "the volume of every nucleus in a frame",
+   "size": 12687360,
+   "distinct": 193,
+   "dtype": "uint16",
+   "ms": {
+    "main": 17.58699957281351,
+    "this PR": 5.99279161542654
+   }
+  },
+  {
+   "source": "label volumes (the notebook)",
+   "array": "cremi_neuron_ids",
+   "call": "return_inverse=True",
+   "purpose": "relabel neurons to consecutive IDs",
+   "size": 195312500,
+   "distinct": 37366,
+   "dtype": "uint64",
+   "ms": {
+    "main": 7478.270290419459,
+    "this PR": 319.9384165927768
+   }
+  },
+  {
+   "source": "label volumes (the notebook)",
+   "array": "allen_annotation_25",
+   "call": "return_counts=True",
+   "purpose": "the volume of every brain region",
+   "size": 77045760,
+   "distinct": 672,
+   "dtype": "uint32",
+   "ms": {
+    "main": 397.7676248177886,
+    "this PR": 185.9689997509122
+   }
+  },
+  {
+   "source": "label volumes (the notebook)",
+   "array": "worldcover_part",
+   "call": "return_counts=True",
+   "purpose": "the area of every land cover class",
+   "size": 180000000,
+   "distinct": 9,
+   "dtype": "uint8",
+   "ms": {
+    "main": 1989.2046246677637,
+    "this PR": 137.08354253321886
+   }
+  },
+  {
+   "source": "Covertype (UCI), as scikit-learn uses labels",
+   "array": "covtype_labels",
+   "call": "values",
+   "purpose": "the classes of a label column",
+   "size": 581012,
+   "distinct": 7,
+   "dtype": "int64",
+   "ms": {
+    "main": 3.58512531965971,
+    "this PR": 0.29954127967357635
+   }
+  },
+  {
+   "source": "Covertype (UCI), as scikit-learn uses labels",
+   "array": "covtype_labels",
+   "call": "return_inverse=True",
+   "purpose": "encode the labels (LabelEncoder)",
+   "size": 581012,
+   "distinct": 7,
+   "dtype": "int64",
+   "ms": {
+    "main": 9.722582995891571,
+    "this PR": 0.8722906932234764
+   }
+  },
+  {
+   "source": "Covertype (UCI), as scikit-learn uses labels",
+   "array": "covtype_labels",
+   "call": "return_counts=True",
+   "purpose": "class balance",
+   "size": 581012,
+   "distinct": 7,
+   "dtype": "int64",
+   "ms": {
+    "main": 2.174333669245243,
+    "this PR": 0.4077926278114319
+   }
+  },
+  {
+   "source": "Covertype (UCI), as scikit-learn uses labels",
+   "array": "covtype_elevation",
+   "call": "values",
+   "purpose": "the split candidates of a feature",
+   "size": 581012,
+   "distinct": 1978,
+   "dtype": "int64",
+   "ms": {
+    "main": 7.36041646450758,
+    "this PR": 0.30495785176754
+   }
+  },
+  {
+   "source": "KDD Cup 1999 network connections",
+   "array": "kdd_labels",
+   "call": "values",
+   "purpose": "the classes of a string label column",
+   "size": 4898431,
+   "distinct": 23,
+   "dtype": "|S16",
+   "ms": {
+    "main": 52.6437908411026,
+    "this PR": 28.2867094501853
+   }
+  },
+  {
+   "source": "KDD Cup 1999 network connections",
+   "array": "kdd_labels",
+   "call": "return_inverse=True",
+   "purpose": "encode the string labels (LabelEncoder)",
+   "size": 4898431,
+   "distinct": 23,
+   "dtype": "|S16",
+   "ms": {
+    "main": 620.3152919188142,
+    "this PR": 36.380041390657425
+   }
+  },
+  {
+   "source": "KDD Cup 1999 network connections",
+   "array": "kdd_labels",
+   "call": "return_counts=True",
+   "purpose": "class balance",
+   "size": 4898431,
+   "distinct": 23,
+   "dtype": "|S16",
+   "ms": {
+    "main": 653.9731249213219,
+    "this PR": 31.659292057156563
+   }
+  },
+  {
+   "source": "KDD Cup 1999 network connections",
+   "array": "kdd_service",
+   "call": "return_counts=True",
+   "purpose": "connections per service",
+   "size": 4898431,
+   "distinct": 70,
+   "dtype": "<U11",
+   "ms": {
+    "main": 579.239041544497,
+    "this PR": 54.68745809048414
+   }
+  },
+  {
+   "source": "KDD Cup 1999 network connections",
+   "array": "kdd_protocol",
+   "call": "return_inverse=True",
+   "purpose": "encode a categorical feature",
+   "size": 4898431,
+   "distinct": 3,
+   "dtype": "<U4",
+   "ms": {
+    "main": 256.1900829896331,
+    "this PR": 37.633500061929226
+   }
+  },
+  {
+   "source": "KDD Cup 1999 network connections",
+   "array": "kdd_src_bytes",
+   "call": "values",
+   "purpose": "the distinct values of a numeric feature",
+   "size": 4898431,
+   "distinct": 7195,
+   "dtype": "int64",
+   "ms": {
+    "main": 38.603583350777626,
+    "this PR": 8.523042313754559
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_pickup_zone",
+   "call": "return_counts=True",
+   "purpose": "trips per pickup zone",
+   "size": 2964624,
+   "distinct": 260,
+   "dtype": "int32",
+   "ms": {
+    "main": 17.98766665160656,
+    "this PR": 2.135082148015499
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_passenger_count",
+   "call": "return_counts=True",
+   "purpose": "trips by passenger count, with missing values",
+   "size": 2964624,
+   "distinct": 11,
+   "dtype": "float64",
+   "ms": {
+    "main": 19.48504149913788,
+    "this PR": 7.922874763607979
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_payment_type",
+   "call": "values",
+   "purpose": "the payment types",
+   "size": 2964624,
+   "distinct": 5,
+   "dtype": "int64",
+   "ms": {
+    "main": 18.61683279275894,
+    "this PR": 1.5703747048974037
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_fare_amount",
+   "call": "values",
+   "purpose": "the distinct fares",
+   "size": 2964624,
+   "distinct": 8970,
+   "dtype": "float64",
+   "ms": {
+    "main": 59.69729274511337,
+    "this PR": 6.32441695779562
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_trip_distance",
+   "call": "return_counts=True",
+   "purpose": "trips by distance",
+   "size": 2964624,
+   "distinct": 4489,
+   "dtype": "float64",
+   "ms": {
+    "main": 74.54858347773552,
+    "this PR": 8.433457463979721
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_pickup_time",
+   "call": "values",
+   "purpose": "the distinct pickup times",
+   "size": 2964624,
+   "distinct": 1575706,
+   "dtype": "datetime64[us]",
+   "ms": {
+    "main": 392.2818750143051,
+    "this PR": 107.207958586514
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_pickup_day",
+   "call": "return_counts=True",
+   "purpose": "trips per day",
+   "size": 2964624,
+   "distinct": 35,
+   "dtype": "datetime64[D]",
+   "ms": {
+    "main": 31.17262478917837,
+    "this PR": 1.8812501803040504
+   }
+  },
+  {
+   "source": "NYC yellow taxi trips, January 2024",
+   "array": "taxi_store_and_fwd_flag",
+   "call": "return_counts=True",
+   "purpose": "trips by a one letter flag",
+   "size": 2964624,
+   "distinct": 3,
+   "dtype": "<U1",
+   "ms": {
+    "main": 81.22466690838337,
+    "this PR": 18.237250857055187
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_user_id",
+   "call": "values",
+   "purpose": "the distinct users",
+   "size": 1000000,
+   "distinct": 79842,
+   "dtype": "int64",
+   "ms": {
+    "main": 13.327292166650295,
+    "this PR": 7.42508377879858
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_user_id",
+   "call": "return_inverse=True",
+   "purpose": "number the users (factorize)",
+   "size": 1000000,
+   "distinct": 79842,
+   "dtype": "int64",
+   "ms": {
+    "main": 23.818125016987324,
+    "this PR": 8.455333299934864
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_region_id",
+   "call": "return_counts=True",
+   "purpose": "hits per region",
+   "size": 1000000,
+   "distinct": 1242,
+   "dtype": "int32",
+   "ms": {
+    "main": 5.204875022172928,
+    "this PR": 1.0630842298269272
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_counter_id",
+   "call": "return_counts=True",
+   "purpose": "hits per counter",
+   "size": 1000000,
+   "distinct": 7,
+   "dtype": "int32",
+   "ms": {
+    "main": 2.6404159143567085,
+    "this PR": 1.2857504189014435
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_event_time",
+   "call": "values",
+   "purpose": "the distinct event times",
+   "size": 1000000,
+   "distinct": 86379,
+   "dtype": "int64",
+   "ms": {
+    "main": 17.123958095908165,
+    "this PR": 0.5805008113384247
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_resolution_width",
+   "call": "return_counts=True",
+   "purpose": "hits by screen width",
+   "size": 1000000,
+   "distinct": 557,
+   "dtype": "int16",
+   "ms": {
+    "main": 2.885875292122364,
+    "this PR": 0.8529592305421829
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_search_phrase",
+   "call": "return_counts=True",
+   "purpose": "the search phrases and how often each occurs",
+   "size": 1000000,
+   "distinct": 18316,
+   "dtype": "StringDType()",
+   "ms": {
+    "main": 144.1695000976324,
+    "this PR": 25.23529063910246
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_url",
+   "call": "values",
+   "purpose": "the distinct URLs",
+   "size": 1000000,
+   "distinct": 275494,
+   "dtype": "StringDType()",
+   "ms": {
+    "main": 324.24320839345455,
+    "this PR": 195.98812516778708
+   }
+  },
+  {
+   "source": "ClickBench hits, first million rows",
+   "array": "hits_phone_model",
+   "call": "return_counts=True",
+   "purpose": "hits by phone model",
+   "size": 1000000,
+   "distinct": 31,
+   "dtype": "|S17",
+   "ms": {
+    "main": 132.2439583018422,
+    "this PR": 7.37375020980835
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "food_application",
+   "call": "return_counts=True",
+   "purpose": "rows per application",
+   "size": 5216593,
+   "distinct": 4219,
+   "dtype": "<U28",
+   "ms": {
+    "main": 948.339375667274,
+    "this PR": 123.05295933037996
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "food_device",
+   "call": "return_inverse=True",
+   "purpose": "encode the device column",
+   "size": 5216593,
+   "distinct": 3345,
+   "dtype": "<U40",
+   "ms": {
+    "main": 1368.7974167987704,
+    "this PR": 155.55695816874504
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "food_activity_sec",
+   "call": "values",
+   "purpose": "the distinct durations",
+   "size": 5216593,
+   "distinct": 83370,
+   "dtype": "int64",
+   "ms": {
+    "main": 85.94758342951536,
+    "this PR": 17.242707312107086
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "food_volume_total_bytes",
+   "call": "values",
+   "purpose": "the distinct volumes",
+   "size": 5216593,
+   "distinct": 2189747,
+   "dtype": "float64",
+   "ms": {
+    "main": 279.41637486219406,
+    "this PR": 215.97900055348873
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "city_language",
+   "call": "return_counts=True",
+   "purpose": "tweets per language",
+   "size": 912657,
+   "distinct": 42,
+   "dtype": "<U18",
+   "ms": {
+    "main": 129.02775034308434,
+    "this PR": 15.994417481124401
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "city_twitter_client",
+   "call": "return_counts=True",
+   "purpose": "tweets per client",
+   "size": 912657,
+   "distinct": 298,
+   "dtype": "<U32",
+   "ms": {
+    "main": 200.98904240876436,
+    "this PR": 23.222625255584717
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "city_followers",
+   "call": "values",
+   "purpose": "the distinct follower counts",
+   "size": 912657,
+   "distinct": 25527,
+   "dtype": "int64",
+   "ms": {
+    "main": 14.095832593739033,
+    "this PR": 3.0027497559785843
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "city_username",
+   "call": "return_inverse=True",
+   "purpose": "number the users",
+   "size": 912657,
+   "distinct": 377419,
+   "dtype": "<U17",
+   "ms": {
+    "main": 199.39766731113195,
+    "this PR": 113.42374980449677
+   }
+  },
+  {
+   "source": "Public BI Benchmark, tables Food_1 and CityMaxCapita_1",
+   "array": "city_created",
+   "call": "values",
+   "purpose": "the distinct creation times",
+   "size": 912657,
+   "distinct": 885492,
+   "dtype": "float64",
+   "ms": {
+    "main": 44.11445837467909,
+    "this PR": 44.89858355373144
+   }
+  },
+  {
+   "source": "SNAP graphs",
+   "array": "web_google_edges",
+   "call": "return_inverse=True",
+   "purpose": "renumber the nodes of an edge list",
+   "size": 10210078,
+   "distinct": 875713,
+   "dtype": "int64",
+   "ms": {
+    "main": 902.2010006010532,
+    "this PR": 26.18370857089758
+   }
+  },
+  {
+   "source": "SNAP graphs",
+   "array": "web_google_sources",
+   "call": "return_counts=True",
+   "purpose": "the out-degree of every node",
+   "size": 5105039,
+   "distinct": 739454,
+   "dtype": "int64",
+   "ms": {
+    "main": 236.23199947178364,
+    "this PR": 12.265208177268505
+   }
+  },
+  {
+   "source": "SNAP graphs",
+   "array": "twitter_edges",
+   "call": "return_inverse=True",
+   "purpose": "renumber the nodes of an edge list with large IDs",
+   "size": 4841532,
+   "distinct": 81306,
+   "dtype": "int64",
+   "ms": {
+    "main": 373.9402499049902,
+    "this PR": 31.846790574491024
+   }
+  },
+  {
+   "source": "SNAP graphs",
+   "array": "twitter_sources",
+   "call": "return_counts=True",
+   "purpose": "the out-degree of every node",
+   "size": 2420766,
+   "distinct": 70097,
+   "dtype": "int64",
+   "ms": {
+    "main": 75.79795829951763,
+    "this PR": 14.848625287413597
+   }
+  },
+  {
+   "source": "text8 (Wikipedia text)",
+   "array": "text8_words",
+   "call": "return_counts=True",
+   "purpose": "the vocabulary and its word counts",
+   "size": 3000000,
+   "distinct": 96644,
+   "dtype": "<U65",
+   "ms": {
+    "main": 1104.3063756078482,
+    "this PR": 222.0000410452485
+   }
+  },
+  {
+   "source": "text8 (Wikipedia text)",
+   "array": "text8_words",
+   "call": "return_inverse=True",
+   "purpose": "token IDs for every word",
+   "size": 3000000,
+   "distinct": 96644,
+   "dtype": "<U65",
+   "ms": {
+    "main": 1833.5471246391535,
+    "this PR": 223.81404135376215
+   }
+  }
+ ],
+ "summary": {
+  "this PR": {
+   "all calls": 6.428982689077915,
+   "per source": 7.152594939518294,
+   "slower calls": 0,
+   "slowest": 0.9825356366061311,
+   "fastest": 34.45657814889611
+  }
+ }
+}
